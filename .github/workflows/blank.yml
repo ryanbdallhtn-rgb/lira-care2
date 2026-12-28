@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIRA CARE | ليرا كير</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fb;color:#452b38;font-family:'Cairo',Arial,sans-serif}
+header{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 7%;border-bottom:1px solid #f4dce7;position:sticky;top:0;z-index:10}
+.logo{text-align:center;color:#bd7294}
+.logo strong{font-family:Georgia,serif;font-size:34px;letter-spacing:3px}
+.logo small{display:block;font-size:11px;letter-spacing:4px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#694455;text-decoration:none;font-size:13px}
+nav a:hover{color:#d17ca4}
+.cartbtn{background:#b85e89;color:white;padding:10px 17px;border-radius:30px;text-decoration:none;font-size:13px}
+.hero{background:linear-gradient(120deg,#e9a9c4,#f7d9e6,#fff0f6);padding:65px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.hero h1{font-size:42px;color:#783d5b;line-height:1.5;margin:0}
+.hero p{line-height:2;color:#714d60}
+.hero .mark{font-family:Georgia,serif;font-size:100px;color:#fff;text-shadow:2px 5px 15px #bc7294;text-align:center}
+.btn{display:inline-block;background:#a94e78;color:white;border:0;padding:13px 28px;border-radius:30px;text-decoration:none;cursor:pointer;font-family:inherit}
+.section{padding:45px 7%}
+.heading{text-align:center;color:#a34f77;font-size:25px;margin-bottom:27px}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:17px}
+.category{background:white;border:1px solid #f0d7e3;border-radius:17px;text-align:center;padding:22px 10px;box-shadow:0 5px 18px #dba8bc20}
+.category span{font-size:34px;display:block;margin-bottom:8px}
+.product{background:white;border-radius:18px;overflow:hidden;border:1px solid #f1dce6;box-shadow:0 7px 22px #dba8bc20;text-align:center;padding-bottom:17px}
+.product img{width:100%;height:175px;object-fit:cover;background:#f8e4ed}
+.product h3{font-size:15px;margin:12px 5px 4px}
+.product p{color:#b45e87;font-weight:bold}
+.product button{background:#b75e88;color:white;border:0;padding:9px 19px;border-radius:20px;cursor:pointer;font-family:inherit}
+.search{width:100%;padding:13px;border:1px solid #edcbd9;border-radius:25px;margin-bottom:22px;font-family:inherit}
+.panel{background:white;border:1px solid #efd8e3;border-radius:18px;padding:22px;box-shadow:0 5px 20px #dba8bc20}
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #edcbd9;border-radius:10px;font-family:inherit}
+footer{background:#713e57;color:white;text-align:center;padding:30px}
+footer .logo{color:#ffd9e9}
+.total{color:#a94e78;font-weight:bold;font-size:20px}
+@media(max-width:650px){
+header{padding:12px;flex-wrap:wrap;gap:10px}
+nav{order:3;width:100%;justify-content:center;gap:13px}
+.hero{grid-template-columns:1fr;text-align:center;padding:40px 20px}
+.hero h1{font-size:30px}
+.hero .mark{font-size:75px}
+.section{padding:32px 15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><strong>lWR</strong><small>LIRA CARE</small></div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">تسوقي</a>
+<a href="#account">حسابي</a>
+</nav>
+<a class="cartbtn" href="#cart">🛍️ السلة <span id="count">0</span></a>
+</header>
+
+<section class="hero" id="home">
+<div>
+<p>WELCOME TO LIRA CARE</p>
+<h1>جمالك يستحق<br>كل هذا الاهتمام ♡</h1>
+<p>اكتشفي عالم الجمال والفخامة مع مجموعة مختارة من منتجات العناية والتجميل.</p>
+<a class="btn" href="#products">اكتشفي منتجاتنا</a>
+</div>
+<div class="mark">lWR</div>
+</section>
+
+<section class="section" id="categories">
+<h2 class="heading">تسوقي حسب القسم</h2>
+<div class="categories">
+<div class="category"><span>💄</span>المكياج</div>
+<div class="category"><span>🧴</span>العناية بالبشرة</div>
+<div class="category"><span>🌸</span>العطور</div>
+<div class="category"><span>✨</span>العناية بالشعر</div>
+<div class="category"><span>🛁</span>العناية بالجسم</div>
+<div class="category"><span>🪞</span>أدوات التجميل</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2 class="heading">اختياراتنا لكِ</h2>
+<input class="search" id="search" placeholder="ابحثي عن منتجك المفضل..." oninput="render()">
+<div class="products" id="productsList"></div>
+</section>
+
+<section class="section" id="cart">
+<h2 class="heading">سلة مشترياتك ♡</h2>
+<div class="panel">
+<div id="cartList">سلتك بانتظار اختياراتك الجميلة.</div>
+<p class="total" id="total">الإجمالي: 0 ريال</p>
+<button class="btn" onclick="checkout()">إرسال الطلب عبر واتساب</button>
+</div>
+</section>
+
+<section class="section" id="account">
+<h2 class="heading">حسابك في LIRA CARE</h2>
+<div class="panel">
+<input id="customerName" placeholder="الاسم">
+<input id="customerPhone" type="tel" placeholder="رقم الجوال">
+<button class="btn" onclick="saveAccount()">حفظ البيانات</button>
+<p id="message"></p>
+</div>
+</section>
+
+<footer>
+<div class="logo"><strong>lWR</strong><small>LIRA CARE</small></div>
+<p>الجمال يبدأ من التفاصيل ♡</p>
+<p>جميع الحقوق محفوظة © LIRA CARE</p>
+</footer>
+
+<script>
+let products=[
+{name:"أحمر شفاه",price:45,cat:"المكياج",emoji:"💄"},
+{name:"كريم ترطيب",price:65,cat:"العناية بالبشرة",emoji:"🧴"},
+{name:"عطر فاخر",price:120,cat:"العطور",emoji:"🌸"},
+{name:"زيت الشعر",price:55,cat:"العناية بالشعر",emoji:"✨"},
+{name:"لوشن الجسم",price:40,cat:"العناية بالجسم",emoji:"🛁"},
+{name:"فرش مكياج",price:35,cat:"أدوات التجميل",emoji:"🖌️"}
+];
+let cart=[];
+function render(){
+let q=document.getElementById('search').value;
+document.getElementById('productsList').innerHTML=products.filter(p=>p.name.includes(q)||p.cat.includes(q)).map((p,i)=>`
+<div class="product">
+<div style="height:175px;background:linear-gradient(135deg,#f8e0eb,#fff5f9);display:grid;place-items:center;font-size:65px">${p.emoji}</div>
+<h3>${p.name}</h3><p>${p.price} ر.س</p>
+<button onclick="add(${products.indexOf(p)})">أضيفي للسلة +</button>
+</div>`).join('');
+}
+function add(i){cart.push(products[i]);renderCart();}
+function renderCart(){
+document.getElementById('count').textContent=cart.length;
+document.getElementById('cartList').innerHTML=cart.length?cart.map((p,i)=>`<p>${p.name} — ${p.price} ر.س <button onclick="removeItem(${i})">حذف</button></p>`).join(''):'السلة فارغة';
+document.getElementById('total').textContent='الإجمالي: '+cart.reduce((s,p)=>s+p.price,0)+' ريال';
+}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function saveAccount(){
+let n=document.getElementById('customerName').value.trim();
+let p=document.getElementById('customerPhone').value.trim();
+if(!n||!p){alert('أدخلي الاسم ورقم الجوال');return;}
+localStorage.setItem('liraCustomer',JSON.stringify({name:n,phone:p}));
+document.getElementById('message').textContent='تم حفظ البيانات على هذا الجهاز ♡';
+}
+function checkout(){
+if(!cart.length){alert('السلة فارغة');return;}
+let customer=JSON.parse(localStorage.getItem('liraCustomer')||'{}');
+let msg='طلب جديد من LIRA CARE\nالاسم: '+(customer.name||'غير مسجل')+'\nالجوال: '+(customer.phone||'غير مسجل')+'\n'+cart.map(p=>p.name+' - '+p.price+' ريال').join('\n')+'\nالإجمالي: '+cart.reduce((s,p)=>s+p.price,0)+' ريال';
+alert('يجب إضافة رقم واتساب المتجر في الكود لتفعيل استقبال الطلبات.');
+}
+render();renderCart();
+</script>
+</body>
+</html>
